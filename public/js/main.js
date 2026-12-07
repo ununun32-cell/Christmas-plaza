@@ -4,6 +4,7 @@ import { THREE, S, LOW, params, clamp, loadFonts } from './util.js';
 import { buildPlaza, px2x, py2z, x2px, z2py } from './plaza.js';
 import { buildCafe, cx2x, cy2z } from './cafe.js';
 import { createChars, createFootprints } from './chars.js';
+import { initAdmin } from './admin.js';
 
 const joinMsg = document.getElementById('joinMsg');
 const $ = (id) => document.getElementById(id);
@@ -102,6 +103,7 @@ let cfg = null, myId = null, me = null;
 const others = {};
 let myTable = 0;
 let sel = null, curType = null;
+const admin = initAdmin(socket, { onAdmin() { if (gbOpen) gbLoad(); } });
 
 let myLook = 0;
 try { const v = Number(localStorage.getItem('look')); if (v >= 0 && v < 8) myLook = v; } catch (e) {}
@@ -145,6 +147,7 @@ socket.on('welcome', (d) => {
   cfg = d; myId = d.id; room = d.room;
   me = spawn(d.name, d.look, true, d.x, d.y);
   plaza.tree.set(d.ornaments);
+  admin.showNotice(d.notice);
   $('join').style.display = 'none';
   applyRoomUI();
 });
@@ -245,7 +248,16 @@ function gbRow(e) {
   d.className = 'it' + (cfg && e.name === cfg.name ? ' mine' : '');
   const t = document.createElement('time'); t.textContent = timeStr(e.ts);
   const b = document.createElement('b'); b.textContent = e.name;
+  d.dataset.id = e.id;
   d.append(t, b, document.createTextNode('  ' + e.text));
+  if (admin.on) {
+    const w = document.createElement('span'); w.className = 'adm';
+    const del = document.createElement('button'); del.textContent = '삭제';
+    del.onclick = () => socket.emit('admin:gbDel', { id: e.id }, (r) => { if (!r || !r.ok) toast((r && r.msg) || '못 지웠어요'); });
+    const ban = document.createElement('button'); ban.textContent = '차단';
+    ban.onclick = () => { if (confirm(e.name + ' 님을 차단할까요?\n같은 와이파이를 쓰는 다른 사람도 막힐 수 있어요.')) socket.emit('admin:gbBan', { id: e.id }, (r) => toast(r && r.ok ? '차단했어요' : (r && r.msg) || '못 막았어요')); };
+    w.append(del, ban); d.append(w);
+  }
   return d;
 }
 function gbRender(items, q) {
@@ -292,6 +304,16 @@ socket.on('gb:new', (m) => {
   const empty = gbList.querySelector('.empty'); if (empty) gbList.innerHTML = '';
   gbList.prepend(gbRow(m.entry));
   $('gbSub').textContent = '오늘 ' + m.total + '개 · 자정이 지나면 모두 지워지고 새로 시작해요';
+});
+socket.on('gb:del', (m) => {
+  const el = gbList.querySelector('.it[data-id="' + m.id + '"]'); if (el) el.remove();
+  if (gbOpen) $('gbSub').textContent = '오늘 ' + m.total + '개 · 자정이 지나면 모두 지워지고 새로 시작해요';
+  if (gbOpen && !gbList.querySelector('.it')) gbLoad();
+});
+socket.on('gb:cleared', () => { if (gbOpen) gbLoad(); });
+socket.on('orn:set', (list) => plaza.tree.set(list));
+socket.on('banned', (t) => {
+  $('join').style.display = 'flex'; joinMsg.textContent = t || '입장할 수 없어요'; $('go').style.display = 'none';
 });
 socket.on('gb:reset', () => { toast('새로운 하루! 방명록이 비워졌어요 📖'); if (gbOpen) gbLoad(); });
 const gbNear = () => me && room === 'plaza' && Math.hypot(me.x - world.guestbook.x, me.y - world.guestbook.y) < world.guestbook.r;
@@ -343,6 +365,10 @@ canvas.addEventListener('pointerdown', (e) => {
   raycaster.setFromCamera(ndc, camera);
   const now = performance.now();
   if (room === 'plaza') {
+    if (admin.on && admin.treeDel) {
+      const hit = raycaster.intersectObject(plaza.tree.collider, false)[0];
+      if (hit) { const o = plaza.tree.hitToOrn(hit.point); socket.emit('admin:ornDel', { a: o.a, h: o.h }, (r) => toast(r && r.ok ? '장식을 지웠어요' : (r && r.msg) || '못 지웠어요', 1200)); return; }
+    }
     if (sel) {
       const hit = raycaster.intersectObject(plaza.tree.collider, false)[0];
       if (hit) {

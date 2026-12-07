@@ -54,6 +54,30 @@
   #top{position:fixed;left:10px;top:8px;right:10px;display:flex;justify-content:space-between;
     pointer-events:none;font-size:13px;text-shadow:0 1px 3px #000;z-index:5}
   #hint{max-width:62vw;opacity:.9}
+  #notice{position:fixed;left:50%;top:34px;transform:translateX(-50%);max-width:90vw;background:rgba(125,31,44,.92);border:1px solid rgba(255,255,255,.35);
+    border-radius:16px;padding:6px 14px;font-size:13px;z-index:7;display:none;text-align:center;pointer-events:none}
+  #admBtn{position:fixed;left:8px;bottom:8px;z-index:30;display:none;background:rgba(10,14,38,.85);color:#fff;border:1px solid rgba(255,255,255,.3);
+    border-radius:16px;padding:6px 10px;font-size:12px;cursor:pointer}
+  #adm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,420px);max-height:82vh;display:none;flex-direction:column;z-index:31;
+    background:rgba(18,22,52,.97);border:1px solid rgba(255,255,255,.3);border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  #adm .ah{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,.1);font-weight:700}
+  #adm .ah button{background:rgba(255,255,255,.2);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer}
+  #admTabs{display:none;gap:4px;padding:8px 8px 0;flex-wrap:wrap}
+  #admTabs button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:6px 10px;font-size:13px;cursor:pointer}
+  #admTabs button.on{background:#e84545}
+  #admBody{padding:10px 12px;overflow-y:auto;font-size:14px;display:flex;flex-direction:column;gap:8px}
+  #admBody p{margin:2px 0;opacity:.85;line-height:1.45;font-size:13px}
+  #admBody input{padding:10px;border-radius:10px;border:0;font-size:15px}
+  #admBody button{border:0;border-radius:10px;padding:9px 12px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;cursor:pointer;align-self:flex-start}
+  #admBody button.primary{background:#e84545;font-weight:700}
+  #admBody button.red{background:#a8262f}
+  #admBody button.on{background:#2f8a4f}
+  #admBody .row{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.07);border-radius:10px;padding:6px 8px}
+  #admBody .row .grow{flex:1;min-width:0;word-break:break-all;font-size:13px}
+  #admBody .row button.sm{padding:6px 9px}
+  #admMsg{padding:0 14px 10px;font-size:12px;min-height:14px}
+  #gbList .it .adm{display:block;margin-top:4px}
+  #gbList .it .adm button{border:0;background:#a8262f;color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;margin-right:4px;cursor:pointer}
   #bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;
     background:rgba(10,14,38,.75);padding:6px 10px;border-radius:30px;z-index:5;flex-wrap:wrap;justify-content:center;max-width:96vw}
   #bar button{border:2px solid transparent;background:rgba(255,255,255,.12);color:#fff;border-radius:20px;
@@ -117,6 +141,9 @@
   <form id="chatForm"><input id="chatIn" autocomplete="off" placeholder="같은 테이블 사람들에게만 보여요"><button>전송</button></form>
 </div>
 
+<div id="notice"></div>
+<button id="admBtn">🛠 관리자</button>
+<div id="adm"><div class="ah"><span>🛠 관리자</span><button id="admClose">✕</button></div><div id="admTabs"></div><div id="admBody"></div><div id="admMsg"></div></div>
 <div id="bar"></div>
 <div id="toast"></div>
 <div id="fade"></div>
