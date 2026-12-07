@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>portraits</title>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<body style="margin:0;background:#789"><div id=o></div>
+<script type="module">
+import * as THREE from 'three';
+import { buildCharacter } from '/js/char3d.js';
+const W=256,H=400;
+const r=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.setPixelRatio(1);
+r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
+const sc=new THREE.Scene();
+sc.add(new THREE.HemisphereLight(0xffffff,0xe8d8c8,1.7));
+const d=new THREE.DirectionalLight(0xfff2e0,1.6); d.position.set(2,5,6); sc.add(d);
+const cam=new THREE.PerspectiveCamera(24,W/H,0.1,50); cam.position.set(0,2.0,9.2); cam.lookAt(0,1.45,0);
+const out=[];
+for(let i=0;i<8;i++){
+  const c=buildCharacter(i,false); c.g.rotation.y=+(new URLSearchParams(location.search).get('r')||0.28); c.armL.rotation.z=-0.2; c.armR.rotation.z=0.2;
+  sc.add(c.g); r.setClearColor(0,0); r.render(sc,cam);
+  out.push(r.domElement.toDataURL('image/png')); sc.remove(c.g);
+}
+window.__out=out; document.title='done';
+</script>

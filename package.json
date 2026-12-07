@@ -1,0 +1,17 @@
+{
+  "name": "christmas-plaza",
+  "version": "1.0.0",
+  "description": "크리스마스 광장 - 같이 트리를 꾸미고 카페 테이블에서 이야기하는 실시간 공간",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "three": "^0.187.0"
+  }
+}

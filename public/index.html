@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>크리스마스 광장 🎄</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1026;overflow:hidden;color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;touch-action:none}
+  canvas{display:block;position:fixed;inset:0}
+  #join{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at center,rgba(10,16,45,.35) 0%,rgba(5,8,25,.75) 100%);z-index:10}
+  #join .box{background:rgba(10,16,45,.68);border:1px solid rgba(255,255,255,.25);border-radius:20px;
+    padding:22px 20px;width:min(92vw,420px);text-align:center;backdrop-filter:blur(8px);max-height:96vh;overflow:auto}
+  #join h1{margin:0 0 6px;font-size:26px}
+  #join p{margin:0 0 18px;font-size:14px;opacity:.85;line-height:1.5}
+  #join input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:0;font-size:16px;text-align:center}
+  #join button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;font-size:16px;
+    background:#e84545;color:#fff;font-weight:700;cursor:pointer}
+  #join button:disabled{opacity:.5;cursor:default}
+  #join .msg{margin-top:10px;font-size:13px;color:#ffd0d0;min-height:18px}
+  #join .lab{font-size:13px;opacity:.85;margin:14px 0 6px;text-align:left}
+  #picker{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  #picker .opt{background:rgba(255,255,255,.1);border:2px solid transparent;border-radius:12px;padding:4px 2px 2px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;margin:0;width:auto;color:#fff;font-size:11px;font-weight:400}
+  #picker .opt img{height:84px;width:auto;max-width:100%;object-fit:contain;pointer-events:none}
+  #picker .opt span{opacity:.8;margin-top:2px}
+  #picker .opt.on{border-color:#ffd84d;background:rgba(255,216,77,.22)}
+  #picker .sep{grid-column:1/-1;height:0}
+  @media (max-height:640px){#picker .opt img{height:60px}}
+  #toast{position:fixed;left:50%;top:54px;transform:translate(-50%,-10px);background:rgba(10,14,38,.88);border:1px solid rgba(255,255,255,.3);
+    border-radius:20px;padding:8px 16px;font-size:14px;z-index:9;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  #fade{position:fixed;inset:0;background:#05060f;z-index:8;opacity:0;pointer-events:none;transition:opacity .28s}
+  #fade.on{opacity:1;pointer-events:auto}
+  #gbBtn{display:none}
+  #gb{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,440px);max-height:84vh;display:none;flex-direction:column;
+    background:rgba(255,246,226,.98);color:#3a2416;border-radius:18px;z-index:11;box-shadow:0 10px 40px rgba(0,0,0,.55);overflow:hidden}
+  #gb .gh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#7d1f2c;color:#fff}
+  #gb .gh b{font-size:16px}
+  #gb .gh small{display:block;font-size:11px;opacity:.85;margin-top:2px}
+  #gb .gh button{background:rgba(255,255,255,.2);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer}
+  #gb .gs{display:flex;gap:6px;padding:10px 12px 4px}
+  #gb input{flex:1;min-width:0;border:2px solid #d9b46a;border-radius:10px;padding:9px 10px;font-size:15px;background:#fff;color:#3a2416;outline:none}
+  #gb .gs button,#gb .gw button{border:0;background:#c0392b;color:#fff;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer;font-size:14px}
+  #gbList{overflow-y:auto;padding:6px 12px;min-height:120px;flex:1}
+  #gbList .it{background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:14px;line-height:1.45;word-break:break-all}
+  #gbList .it.mine{background:#fff7cf}
+  #gbList .it b{color:#7d1f2c}
+  #gbList .it time{float:right;font-size:11px;opacity:.55;margin-left:8px}
+  #gbList .empty{text-align:center;opacity:.6;padding:26px 0;font-size:14px}
+  #gb .gw{display:flex;gap:6px;padding:8px 12px 12px;border-top:1px solid rgba(0,0,0,.1)}
+  #gbMsg{padding:0 14px 8px;font-size:12px;color:#a02020;min-height:14px}
+  #top{position:fixed;left:10px;top:8px;right:10px;display:flex;justify-content:space-between;
+    pointer-events:none;font-size:13px;text-shadow:0 1px 3px #000;z-index:5}
+  #hint{max-width:62vw;opacity:.9}
+  #bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;
+    background:rgba(10,14,38,.75);padding:6px 10px;border-radius:30px;z-index:5;flex-wrap:wrap;justify-content:center;max-width:96vw}
+  #bar button{border:2px solid transparent;background:rgba(255,255,255,.12);color:#fff;border-radius:20px;
+    padding:6px 10px;font-size:16px;cursor:pointer}
+  #bar button.on{border-color:#ffd84d;background:rgba(255,216,77,.25)}
+  #bar .sw{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid transparent}
+  #bar .sw.on{border-color:#fff}
+  #bar .lbl{font-size:12px;opacity:.8;padding:0 4px}
+  #decoCur{display:flex;align-items:center;gap:6px;font-size:12px;padding:0 6px;max-width:48vw}
+  #decoCur img{height:30px;width:auto}
+  #decoCur button{width:24px;height:24px;padding:0;border-radius:50%;font-size:12px}
+  #decoPanel{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);display:none;grid-template-columns:repeat(7,1fr);
+    gap:6px;background:rgba(255,246,230,.97);border-radius:18px;padding:10px;z-index:7;width:min(94vw,470px);
+    max-height:56vh;overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+  #decoPanel .thumb{background:#fff;border:2px solid transparent;border-radius:12px;padding:4px;aspect-ratio:1;
+    display:flex;align-items:center;justify-content:center;cursor:pointer}
+  #decoPanel .thumb img{max-width:100%;max-height:100%;object-fit:contain}
+  #decoPanel .thumb.on{border-color:#e84545;background:#ffeceb}
+  @media (max-width:480px){#decoPanel{grid-template-columns:repeat(5,1fr)}}
+  #cam{position:fixed;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+  #cam .row{display:flex;gap:6px;justify-content:flex-end}
+  #cam button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,14,38,.75);color:#fff;
+    font-size:18px;cursor:pointer}
+  #chat{position:fixed;left:10px;bottom:70px;width:min(88vw,320px);background:rgba(10,14,38,.85);
+    border:1px solid rgba(255,255,255,.25);border-radius:14px;z-index:6;display:none;overflow:hidden}
+  #chat .head{padding:8px 12px;font-size:13px;background:rgba(255,255,255,.1)}
+  #log{height:130px;overflow-y:auto;padding:8px 12px;font-size:14px;line-height:1.45;word-break:break-all}
+  #log .sys{opacity:.6;font-size:12px}
+  #log b{color:#ffd84d}
+  #chat form{display:flex;border-top:1px solid rgba(255,255,255,.15)}
+  #chat input{flex:1;border:0;padding:10px;font-size:16px;background:transparent;color:#fff;outline:none;min-width:0}
+  #chat button{border:0;background:#e84545;color:#fff;padding:0 14px;font-weight:700;cursor:pointer}
+</style>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="join">
+  <div class="box">
+    <h1>🎄 크리스마스 광장</h1>
+    <p>크리스마스 마켓에서 함께 트리를 꾸미고,<br>산타 카페에서 이야기해요.</p>
+    <input id="nick" maxlength="10" placeholder="닉네임 (10자 이내)" autocomplete="off">
+    <div class="lab">캐릭터를 골라 주세요 (위: 남자 · 아래: 여자)</div>
+    <div id="picker"></div>
+    <button id="go">입장하기</button>
+    <div class="msg" id="joinMsg"></div>
+  </div>
+</div>
+
+<div id="top">
+  <div id="hint">화면을 누르면 걸어가요</div>
+  <div id="online"></div>
+</div>
+
+<div id="chat">
+  <div class="head" id="chatHead">☕ 테이블 채팅</div>
+  <div id="log"></div>
+  <form id="chatForm"><input id="chatIn" autocomplete="off" placeholder="같은 테이블 사람들에게만 보여요"><button>전송</button></form>
+</div>
+
+<div id="bar"></div>
+<div id="toast"></div>
+<div id="fade"></div>
+
+<div id="gb">
+  <div class="gh"><div><b>📖 방명록</b><small id="gbSub">오늘 하루만 보관되고, 자정이 지나면 새로 시작해요</small></div><button id="gbClose" title="닫기">✕</button></div>
+  <form class="gs" id="gbSearch"><input id="gbQ" maxlength="10" placeholder="닉네임으로 찾기" autocomplete="off"><button>검색</button></form>
+  <div id="gbList"></div>
+  <div id="gbMsg"></div>
+  <form class="gw" id="gbForm"><input id="gbIn" maxlength="80" placeholder="오늘의 한마디를 남겨요 (80자)" autocomplete="off"><button>남기기</button></form>
+</div>
+
+<div id="cam">
+  <div class="row"><button id="zin" title="가까이">＋</button></div>
+  <div class="row"><button id="rl" title="왼쪽으로 돌리기">⟲</button><button id="rr" title="오른쪽으로 돌리기">⟳</button></div>
+  <div class="row"><button id="zout" title="멀리">－</button></div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

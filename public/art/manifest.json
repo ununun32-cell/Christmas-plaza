@@ -1,0 +1,235 @@
+{
+ "tree": {
+  "w": 535,
+  "h": 830,
+  "foliageTop": 5,
+  "foliageBottom": 665,
+  "profile": [
+   149.5,
+   222.5,
+   251.5,
+   262.5,
+   253.5,
+   230.5,
+   212.5,
+   230.5,
+   220.5,
+   198.5,
+   175.5,
+   186.5,
+   189.5,
+   168.5,
+   146.5,
+   155.5,
+   142.5,
+   122.5,
+   102.5,
+   105.5,
+   87.5,
+   70.5,
+   53.5,
+   35.5,
+   12.5
+  ]
+ },
+ "ornaments": [
+  {
+   "id": "star_gold",
+   "label": "금색 별",
+   "h": 0.95,
+   "aspect": 0.9415
+  },
+  {
+   "id": "star_silver",
+   "label": "은색 별",
+   "h": 0.95,
+   "aspect": 0.9226
+  },
+  {
+   "id": "star_sparkle",
+   "label": "반짝 별",
+   "h": 0.95,
+   "aspect": 0.8757
+  },
+  {
+   "id": "snowflake",
+   "label": "눈송이",
+   "h": 0.8,
+   "aspect": 0.8771
+  },
+  {
+   "id": "bow",
+   "label": "리본",
+   "h": 0.75,
+   "aspect": 1.2744
+  },
+  {
+   "id": "ball_snow",
+   "label": "눈꽃 공",
+   "h": 0.95,
+   "aspect": 0.8225
+  },
+  {
+   "id": "ball_gold",
+   "label": "금줄 공",
+   "h": 0.95,
+   "aspect": 0.8012
+  },
+  {
+   "id": "ball_white",
+   "label": "반짝 공",
+   "h": 0.95,
+   "aspect": 0.8095
+  },
+  {
+   "id": "ball_tree",
+   "label": "트리 공",
+   "h": 0.95,
+   "aspect": 0.8166
+  },
+  {
+   "id": "ball_plaid",
+   "label": "체크 공",
+   "h": 0.95,
+   "aspect": 0.8353
+  },
+  {
+   "id": "santa",
+   "label": "산타",
+   "h": 0.9,
+   "aspect": 0.9206
+  },
+  {
+   "id": "snowman",
+   "label": "눈사람",
+   "h": 1.0,
+   "aspect": 0.6947
+  },
+  {
+   "id": "reindeer",
+   "label": "루돌프",
+   "h": 0.9,
+   "aspect": 1.0061
+  },
+  {
+   "id": "bear",
+   "label": "곰돌이",
+   "h": 1.0,
+   "aspect": 0.7901
+  },
+  {
+   "id": "gingerbread",
+   "label": "진저맨",
+   "h": 1.0,
+   "aspect": 0.8162
+  },
+  {
+   "id": "gift",
+   "label": "선물",
+   "h": 0.8,
+   "aspect": 0.9873
+  },
+  {
+   "id": "bells",
+   "label": "종",
+   "h": 0.85,
+   "aspect": 1.1046
+  },
+  {
+   "id": "stocking",
+   "label": "양말",
+   "h": 1.0,
+   "aspect": 0.7611
+  },
+  {
+   "id": "candycane",
+   "label": "지팡이 사탕",
+   "h": 1.05,
+   "aspect": 0.6857
+  },
+  {
+   "id": "wreath",
+   "label": "리스",
+   "h": 1.0,
+   "aspect": 1.1243
+  },
+  {
+   "id": "lantern",
+   "label": "랜턴",
+   "h": 1.05,
+   "aspect": 0.7853
+  },
+  {
+   "id": "candle",
+   "label": "양초",
+   "h": 0.9,
+   "aspect": 0.7055
+  },
+  {
+   "id": "pinecone",
+   "label": "솔방울",
+   "h": 0.85,
+   "aspect": 0.8095
+  },
+  {
+   "id": "holly",
+   "label": "호랑가시",
+   "h": 0.7,
+   "aspect": 1.1947
+  },
+  {
+   "id": "lights",
+   "label": "전구줄",
+   "h": 0.6,
+   "aspect": 1.6311
+  },
+  {
+   "id": "cloud",
+   "label": "눈 구름",
+   "h": 0.5,
+   "aspect": 1.7021
+  }
+ ],
+ "chars": [
+  {
+   "id": "c0",
+   "label": "산타 소년",
+   "aspect": 0.64
+  },
+  {
+   "id": "c1",
+   "label": "귀마개 소년",
+   "aspect": 0.64
+  },
+  {
+   "id": "c2",
+   "label": "푸른 코트 소년",
+   "aspect": 0.64
+  },
+  {
+   "id": "c3",
+   "label": "루돌프 소년",
+   "aspect": 0.64
+  },
+  {
+   "id": "c4",
+   "label": "산타 소녀",
+   "aspect": 0.64
+  },
+  {
+   "id": "c5",
+   "label": "니트 소녀",
+   "aspect": 0.64
+  },
+  {
+   "id": "c6",
+   "label": "곰돌이 소녀",
+   "aspect": 0.64
+  },
+  {
+   "id": "c7",
+   "label": "루돌프 소녀",
+   "aspect": 0.64
+  }
+ ]
+}

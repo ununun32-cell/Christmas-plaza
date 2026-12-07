@@ -1,0 +1,172 @@
+{
+ "plaza": {
+  "w": 2400,
+  "h": 1500,
+  "minX": 50,
+  "maxX": 2350,
+  "minY": 440,
+  "maxY": 1450,
+  "spawn": {
+   "x": 1200,
+   "y": 1380
+  }
+ },
+ "tree": {
+  "x": 1200,
+  "y": 750
+ },
+ "guestbook": {
+  "x": 1550,
+  "y": 1000,
+  "r": 130
+ },
+ "buildings": [
+  {
+   "id": "cafe",
+   "name": "Santa Cafe",
+   "label": "산타 카페",
+   "x": 2075,
+   "y": 600,
+   "face": "W",
+   "w": 400,
+   "d": 350,
+   "enterable": true,
+   "door": [
+    1870,
+    600,
+    55
+   ]
+  },
+  {
+   "id": "gift",
+   "name": "Gift Shop",
+   "label": "선물 가게",
+   "x": 2075,
+   "y": 1000,
+   "face": "W",
+   "w": 400,
+   "d": 350,
+   "enterable": false,
+   "door": [
+    1870,
+    1000,
+    55
+   ]
+  },
+  {
+   "id": "bakery",
+   "name": "Bakery",
+   "label": "베이커리",
+   "x": 325,
+   "y": 600,
+   "face": "E",
+   "w": 400,
+   "d": 350,
+   "enterable": false,
+   "door": [
+    530,
+    600,
+    55
+   ]
+  },
+  {
+   "id": "toy",
+   "name": "Toy Shop",
+   "label": "장난감 가게",
+   "x": 325,
+   "y": 1000,
+   "face": "E",
+   "w": 400,
+   "d": 350,
+   "enterable": false,
+   "door": [
+    530,
+    1000,
+    55
+   ]
+  },
+  {
+   "id": "post",
+   "name": "Post Office",
+   "label": "우체국",
+   "x": 750,
+   "y": 300,
+   "face": "S",
+   "w": 400,
+   "d": 350,
+   "enterable": false,
+   "door": [
+    750,
+    505,
+    55
+   ]
+  },
+  {
+   "id": "photo",
+   "name": "Photo Studio",
+   "label": "포토 스튜디오",
+   "x": 1650,
+   "y": 300,
+   "face": "S",
+   "w": 400,
+   "d": 350,
+   "enterable": false,
+   "door": [
+    1650,
+    505,
+    55
+   ]
+  }
+ ],
+ "cafe": {
+  "w": 1200,
+  "h": 900,
+  "minX": 80,
+  "maxX": 1120,
+  "minY": 270,
+  "maxY": 880,
+  "spawn": {
+   "x": 600,
+   "y": 790
+  },
+  "exit": {
+   "x": 600,
+   "y": 870,
+   "r": 55
+  },
+  "seatR": 95,
+  "tableMax": 8,
+  "tables": [
+   {
+    "id": 1,
+    "x": 300,
+    "y": 420
+   },
+   {
+    "id": 2,
+    "x": 600,
+    "y": 420
+   },
+   {
+    "id": 3,
+    "x": 900,
+    "y": 420
+   },
+   {
+    "id": 4,
+    "x": 300,
+    "y": 640
+   },
+   {
+    "id": 5,
+    "x": 600,
+    "y": 640
+   },
+   {
+    "id": 6,
+    "x": 900,
+    "y": 640
+   }
+  ]
+ }
+}
